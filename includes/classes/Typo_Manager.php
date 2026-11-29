@@ -45,7 +45,7 @@ class Typo_Manager {
 	 * Maximum number of custom typo rules allowed in the free tier.
 	 *
 	 * Developers can override this via the `nivo_search_max_custom_rules` filter.
-	 * Pro tier sets this to PHP_INT_MAX to remove the cap.
+	 * Return a larger value (or PHP_INT_MAX) to raise or remove the cap.
 	 *
 	 * @since 2.0.2
 	 */
@@ -392,8 +392,8 @@ class Typo_Manager {
 	/**
 	 * Return the effective maximum number of custom rules for the current tier.
 	 *
-	 * Pro tier can hook `nivo_search_max_custom_rules` and return PHP_INT_MAX
-	 * to remove the cap entirely.
+	 * Hook `nivo_search_max_custom_rules` and return a larger value
+	 * (or PHP_INT_MAX) to raise or remove the cap.
 	 *
 	 * @since 2.0.2
 	 * @return int
@@ -402,10 +402,10 @@ class Typo_Manager {
 		/**
 		 * Filter the maximum number of custom typo rules allowed.
 		 *
-		 * Pro tier hooks this filter and returns PHP_INT_MAX.
+		 * Return a larger value (or PHP_INT_MAX) to raise or remove the cap.
 		 *
 		 * @since 2.0.2
-		 * @param int $limit Current limit (FREE_RULES_LIMIT = 10 on free tier).
+		 * @param int $limit Current limit (FREE_RULES_LIMIT = 10 by default).
 		 */
 		return (int) apply_filters( 'nivo_search_max_custom_rules', self::FREE_RULES_LIMIT );
 	}

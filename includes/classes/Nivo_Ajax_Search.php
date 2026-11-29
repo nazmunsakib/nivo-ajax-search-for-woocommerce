@@ -326,6 +326,7 @@ final class Nivo_Ajax_Search {
 			$this->admin_settings       = new Admin_Settings();
 			$this->search_optimization  = new Search_Optimization();
 			new Ranking_Admin();
+			new Search_Analytics_Page();
 		}
 
 		// Search results page + seamless theme integration (front-end only).

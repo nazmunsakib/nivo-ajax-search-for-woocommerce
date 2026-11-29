@@ -72,7 +72,7 @@ The free version includes up to 10 custom typo correction rules and up to 10 cus
 * **Typo correction and fuzzy search:** Use a built-in dictionary containing hundreds of common corrections. When a search returns no products, the indexed fuzzy search fallback can suggest close matches, restricted to the fields the preset searches. An optional clickable "Did you mean?" suggestion is also available.
 * **Custom typo correction rules:** Add up to 10 custom correction rules in the free version to address store-specific product names and common spelling mistakes.
 * **Customizable product details:** Choose whether search results display product images, prices, SKUs, short descriptions, stock status, category labels, and highlighted search terms.
-* **Product availability filters:** Exclude out-of-stock products or selected product IDs from search results.
+* **Product availability filters:** Exclude out-of-stock products per preset. Specific product IDs can be excluded by developers with the `nivo_search_excluded_products` option or the `nivo_search_args` filter; there is no admin field for this yet.
 * **Add to cart from search results:** Optionally display an add-to-cart control and quantity selector for eligible products. Variable products link to their product pages so shoppers can choose the required options.
 * **Unlimited search presets:** Create separate search configurations with different search scopes, display settings, colors, dimensions, result counts, and search delays.
 * **Shortcode and block support:** Add a search bar using the `[nivo_search id="123"]` shortcode or the NivoSearch block in the WordPress block editor.
@@ -319,6 +319,9 @@ The readme metadata requires WordPress 5.0 or later, lists testing through WordP
 * FIX: The NivoSearch block input has an accessible name, and the mobile search overlay uses combobox attributes and fires the `beforeSearch` and `error` events.
 * IMPROVED: Google Analytics tracking sends GA4 (`gtag`) and Google Tag Manager events only; the legacy Universal Analytics call was removed.
 * IMPROVED: Corrected admin Help text, the index notice and readme details (REST permissions, typo rule export format, dictionary size, synonym examples).
+* NEW: Correction Log tab lists auto-corrected searches, with an "Add Rule" shortcut to Typo Rules.
+* IMPROVED: Custom typo rule limit messages describe the free version limit instead of promoting an upgrade.
+* IMPROVED: Readme no longer implies an admin field for excluding specific product IDs.
 * DEV: Tested up to WooCommerce 11.3.
 
 = 2.1.0 =

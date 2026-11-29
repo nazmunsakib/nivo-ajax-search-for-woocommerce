@@ -6,7 +6,7 @@ Tags: ajax search, woocommerce search plugin, product search, live search, insta
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -309,6 +309,17 @@ The readme metadata requires WordPress 5.0 or later, lists testing through WordP
 
 = 2.1.1 =
 * FIX: "Did you mean" no longer suggests the word the shopper typed (for example `headphones`), and no-op corrections are no longer written to the correction log.
+* FIX: "Delete all data on uninstall" now also removes the ranking, synonym, merchandising and index-state options.
+* FIX: Saving Settings no longer resets the hidden typo-distance option.
+* FIX: The AJAX search response no longer includes internal correction bookkeeping keys.
+* FIX: The REST search endpoint accepts a `lang` parameter so WPML and Polylang stores can scope results by language, and 429 responses include a `Retry-After` header.
+* FIX: The Live Preview grid and compact buttons in the preset editor now work.
+* FIX: Preset width fields accept 150-1400 px, matching the value the plugin actually saves.
+* FIX: Front-end labels (section titles, recent searches, quantity and add-to-cart labels) are now translatable.
+* FIX: The NivoSearch block input has an accessible name, and the mobile search overlay uses combobox attributes and fires the `beforeSearch` and `error` events.
+* IMPROVED: Google Analytics tracking sends GA4 (`gtag`) and Google Tag Manager events only; the legacy Universal Analytics call was removed.
+* IMPROVED: Corrected admin Help text, the index notice and readme details (REST permissions, typo rule export format, dictionary size, synonym examples).
+* DEV: Tested up to WooCommerce 11.3.
 
 = 2.1.0 =
 * NEW: Index-first search engine over titles, SKUs, content, attributes, categories and tags, with automatic fallback to standard WordPress queries.

@@ -217,7 +217,7 @@ class Ranking_Admin {
 					echo esc_html( sprintf( __( 'Using %1$d of %2$d groups.', 'nivo-ajax-search-for-woocommerce' ), count( $groups ), $max ) );
 					?>
 				</p>
-				<textarea name="nivo_synonyms_text" rows="8" class="large-text code" placeholder="sofa, couch, settee&#10;trainers, sneakers, running shoes"><?php echo esc_textarea( $text ); ?></textarea>
+				<textarea name="nivo_synonyms_text" rows="8" class="large-text code" placeholder="sofa, couch, settee&#10;trainers, sneakers, plimsolls"><?php echo esc_textarea( $text ); ?></textarea>
 
 				<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Save synonyms', 'nivo-ajax-search-for-woocommerce' ); ?></button></p>
 			</form>

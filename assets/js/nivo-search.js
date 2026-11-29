@@ -409,7 +409,7 @@
      */
     /**
      * Fire a Google Analytics / GTM search event.
-     * Supports GA4 (gtag), Universal Analytics (ga), and GTM dataLayer.
+     * Supports GA4 (gtag) and GTM dataLayer.
      * Only fires when ga_tracking is enabled in admin settings.
      *
      * @param {string} query  - The search term.
@@ -420,10 +420,6 @@
         // GA4 / gtag.js
         if (typeof window.gtag === 'function') {
             window.gtag('event', 'search', { search_term: query, results_count: count });
-        }
-        // Universal Analytics
-        if (typeof window.ga === 'function') {
-            window.ga('send', 'event', 'NivoSearch', 'search', query, count);
         }
         // Google Tag Manager dataLayer
         if (Array.isArray(window.dataLayer)) {

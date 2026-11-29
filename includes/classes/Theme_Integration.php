@@ -3,7 +3,7 @@
  * Seamless Theme Integration
  *
  * Automatically replaces the theme's native search form with NivoSearch
- * when the "Auto-replace theme search form" setting is enabled.
+ * when the "Replace theme search form" setting is enabled.
  *
  * Three hooks cover all WordPress search form types:
  *
@@ -25,7 +25,7 @@
  *    the block's own render_callback. This hook intercepts that output.
  *
  * @package NivoSearch
- * @since   2.3.0
+ * @since   2.0.3
  */
 
 namespace NivoSearch;
@@ -208,7 +208,7 @@ class Theme_Integration {
 	 *
 	 * Preset resolution priority:
 	 *   1. `nivo_search_theme_preset_id` option — explicitly chosen by the store
-	 *      owner in Settings → Integrations → "Preset to use for theme search form".
+	 *      owner in Settings → Search Integration → "Preset to use for theme search form".
 	 *   2. `nivo_search_default_preset_created` — the auto-created default preset
 	 *      (used when no explicit choice has been made).
 	 *   3. No preset ID — renders a generic form (fresh installs only).

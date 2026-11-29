@@ -392,7 +392,7 @@ class Search_Preset_CPT {
                         <strong class="nivo-setting-row__title"><?php esc_html_e( 'Width (px)', 'nivo-ajax-search-for-woocommerce' ); ?></strong>
                     </div>
                     <div class="nivo-setting-row__control">
-                        <input type="number" name="nivo_settings[bar_width]" value="<?php echo esc_attr( $settings['bar_width'] ); ?>" min="200" max="1200" class="nivo-preset-num">
+                        <input type="number" name="nivo_settings[bar_width]" value="<?php echo esc_attr( $settings['bar_width'] ); ?>" min="150" max="1400" class="nivo-preset-num">
                     </div>
                 </div>
 
@@ -441,7 +441,7 @@ class Search_Preset_CPT {
                         <strong class="nivo-setting-row__title"><?php esc_html_e( 'Width (px)', 'nivo-ajax-search-for-woocommerce' ); ?></strong>
                     </div>
                     <div class="nivo-setting-row__control">
-                        <input type="number" name="nivo_settings[results_width]" value="<?php echo esc_attr( $settings['results_width'] ); ?>" min="200" max="1200" class="nivo-preset-num">
+                        <input type="number" name="nivo_settings[results_width]" value="<?php echo esc_attr( $settings['results_width'] ); ?>" min="150" max="1400" class="nivo-preset-num">
                     </div>
                 </div>
 

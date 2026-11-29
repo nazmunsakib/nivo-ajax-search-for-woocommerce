@@ -69,7 +69,7 @@ The free version includes up to 10 custom typo correction rules and up to 10 cus
 * **Live WooCommerce Ajax Search:** Display matching products as customers type, without a full page reload. Results are ordered by relevance, with product title and SKU matches contributing to ranking.
 * **Configurable product search:** Choose whether to search product titles, full and short descriptions, and SKUs. Category and tag matches can appear in separate result sections when enabled.
 * **SKU and variation SKU search:** Help shoppers find products using product codes. A variation SKU match returns the parent product in the search results.
-* **Typo correction and fuzzy search:** Use a built-in dictionary containing more than 300 common corrections. When a search returns no products, the indexed fuzzy search fallback can suggest close matches, restricted to the fields the preset searches. An optional clickable "Did you mean?" suggestion is also available.
+* **Typo correction and fuzzy search:** Use a built-in dictionary containing hundreds of common corrections. When a search returns no products, the indexed fuzzy search fallback can suggest close matches, restricted to the fields the preset searches. An optional clickable "Did you mean?" suggestion is also available.
 * **Custom typo correction rules:** Add up to 10 custom correction rules in the free version to address store-specific product names and common spelling mistakes.
 * **Customizable product details:** Choose whether search results display product images, prices, SKUs, short descriptions, stock status, category labels, and highlighted search terms.
 * **Product availability filters:** Exclude out-of-stock products or selected product IDs from search results.
@@ -365,7 +365,7 @@ The readme metadata requires WordPress 5.0 or later, lists testing through WordP
 * NEW: Search index built and maintained automatically, with one-click rebuild in Settings.
 * NEW: "Did you mean?" suggestion with a clickable link to rerun the corrected search.
 * NEW: Variation SKU search returns the correct parent product when searching a variation product code.
-* NEW: Typo Rules admin page with up to 10 custom correction rules and CSV import and export.
+* NEW: Typo Rules admin page with up to 10 custom correction rules and text-file import and export.
 * NEW: Typo correction engine with more than 300 built-in e-commerce misspelling corrections.
 * NEW: Accented character support allows "cafe" to find "Café" and vice versa.
 * NEW: WPML and Polylang multilingual support, with language scoping on every search.

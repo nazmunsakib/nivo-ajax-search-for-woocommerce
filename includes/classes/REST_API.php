@@ -116,7 +116,7 @@ class REST_API {
 		// param for the duration of the search and restore the superglobal afterwards.
 		$lang     = (string) $request['lang'];
 		$had_lang = isset( $_POST['lang'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		$prev     = $had_lang ? $_POST['lang'] : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$prev     = $had_lang ? sanitize_key( wp_unslash( $_POST['lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		if ( '' !== $lang ) {
 			$_POST['lang'] = $lang;
 		}

@@ -148,8 +148,9 @@ class Admin_Settings {
             $enable_typo = isset( $_POST['nivo_search_enable_typo_tolerance'] ) ? 1 : 0;
             update_option( 'nivo_search_enable_typo_tolerance', $enable_typo );
 
-            // Always use distance 2 — hardcoded, no longer user-configurable.
-            update_option( 'nivo_search_max_typo_distance', 2 );
+            // The correction distance is fixed at 2 (default of 'nivo_search_max_typo_distance').
+            // It is not reset here so a value set in code is not silently overwritten
+            // (and the search cache key, which includes it, stays consistent).
 
             $show_dym = isset( $_POST['nivo_search_show_did_you_mean'] ) ? 1 : 0;
             update_option( 'nivo_search_show_did_you_mean', $show_dym );

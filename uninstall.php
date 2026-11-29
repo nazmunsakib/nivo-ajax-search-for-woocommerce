@@ -108,6 +108,16 @@ $options = array(
 	// Index engine options (Phase 4).
 	'nivo_search_index_last_rebuilt',
 	'nivo_search_index_count',
+	'nivo_search_index_version',
+	'nivo_search_index_job',
+	'nivo_search_index_has_content',
+	'nivo_search_use_index',
+	'nivo_search_auto_reindex',
+	// Ranking, synonyms and merchandising (v2.1.0).
+	'nivo_search_ranking',
+	'nivo_search_custom_synonyms',
+	'nivo_search_enable_synonyms',
+	'nivo_search_merch_rules',
 );
 
 foreach ( $options as $option ) {

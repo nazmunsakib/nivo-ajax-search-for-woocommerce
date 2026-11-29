@@ -392,7 +392,22 @@ final class Nivo_Ajax_Search {
 			wp_send_json_error( array( 'message' => $response->get_error_message() ) );
 		}
 
-		wp_send_json_success( $response );
+		wp_send_json_success( self::strip_internal_keys( $response ) );
+	}
+
+	/**
+	 * Remove internal bookkeeping keys (cache/analytics) from a public payload.
+	 *
+	 * @since 2.1.1
+	 *
+	 * @param array $response Response payload from build_search_response().
+	 * @return array Payload without `_corrected_from` / `_corrected_to`.
+	 */
+	public static function strip_internal_keys( $response ) {
+		if ( is_array( $response ) ) {
+			unset( $response['_corrected_from'], $response['_corrected_to'] );
+		}
+		return $response;
 	}
 
 	/**

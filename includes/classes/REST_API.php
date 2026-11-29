@@ -112,7 +112,7 @@ class REST_API {
 		}
 
 		// Internal cache bookkeeping is not part of the public payload.
-		unset( $data['_corrected_from'], $data['_corrected_to'] );
+		$data = Nivo_Ajax_Search::strip_internal_keys( $data );
 
 		$response = rest_ensure_response( $data );
 		$response->header( 'Cache-Control', 'public, max-age=60' );

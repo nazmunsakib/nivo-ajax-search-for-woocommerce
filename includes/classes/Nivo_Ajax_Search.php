@@ -562,14 +562,17 @@ final class Nivo_Ajax_Search {
 
 		// Priority 2: dictionary correction — show even when results were found,
 		// so users learn the corrected spelling (e.g. "tshirt" → "t-shirt").
+		$has_correction = ! empty( $search_results['corrected_to'] )
+			&& strtolower( trim( $search_results['corrected_to'] ) ) !== strtolower( trim( $query ) );
+
 		if ( empty( $response_data['did_you_mean'] )
-			&& ! empty( $search_results['corrected_to'] )
+			&& $has_correction
 			&& get_option( 'nivo_search_show_did_you_mean', 1 ) ) {
 			$response_data['did_you_mean'] = sanitize_text_field( $search_results['corrected_to'] );
 		}
 
 		// Log analytics whenever the dictionary corrected the query.
-		if ( ! empty( $search_results['corrected_from'] ) && ! empty( $search_results['corrected_to'] ) ) {
+		if ( $has_correction && ! empty( $search_results['corrected_from'] ) ) {
 			Search_Analytics::log_correction(
 				$search_results['corrected_from'],
 				$search_results['corrected_to']

@@ -114,7 +114,9 @@ class Typo_Manager {
 
 		// Levenshtein fallback against dictionary keys (fast — max ~300 keys).
 		$lev = self::levenshtein_fallback( $query_lower, $rules );
-		if ( null !== $lev ) {
+		// A Levenshtein hit that maps back to the query itself (e.g. "headphones"
+		// matching the key "headphons") is not a correction.
+		if ( null !== $lev && strtolower( trim( $lev ) ) !== $query_lower ) {
 			$corrected_from = $query;
 			$corrected_to   = $lev;
 			return $corrected_to;

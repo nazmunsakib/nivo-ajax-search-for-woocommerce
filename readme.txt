@@ -307,6 +307,9 @@ The readme metadata requires WordPress 5.0 or later, lists testing through WordP
 
 == Changelog ==
 
+= 2.1.1 =
+* FIX: "Did you mean" no longer suggests the word the shopper typed (for example `headphones`), and no-op corrections are no longer written to the correction log.
+
 = 2.1.0 =
 * NEW: Index-first search engine over titles, SKUs, content, attributes, categories and tags, with automatic fallback to standard WordPress queries.
 * NEW: Background, resumable index rebuild (Action Scheduler or WP-Cron) with progress notice, and WP-CLI commands `wp nivo-search index rebuild` and `status`.

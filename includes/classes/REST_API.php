@@ -53,6 +53,11 @@ class REST_API {
 						'default'           => 0,
 						'sanitize_callback' => 'absint',
 					),
+					'lang'      => array(
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => 'sanitize_key',
+					),
 				),
 			)
 		);
@@ -100,10 +105,31 @@ class REST_API {
 				array( 'status' => 429 )
 			);
 
-			return $error;
+			$response = rest_convert_error_to_response( $error );
+			$response->header( 'Retry-After', (string) Rate_Limiter::retry_after() );
+
+			return $response;
 		}
 
-		$data = Nivo_Ajax_Search::get_instance()->build_search_response( (string) $request['q'], (int) $request['preset_id'] );
+		// The engine reads the language from $_POST['lang'] (set by the AJAX client).
+		// REST GET requests have no POST body, so scope the request to the `lang`
+		// param for the duration of the search and restore the superglobal afterwards.
+		$lang     = (string) $request['lang'];
+		$had_lang = isset( $_POST['lang'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$prev     = $had_lang ? $_POST['lang'] : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( '' !== $lang ) {
+			$_POST['lang'] = $lang;
+		}
+
+		try {
+			$data = Nivo_Ajax_Search::get_instance()->build_search_response( (string) $request['q'], (int) $request['preset_id'] );
+		} finally {
+			if ( $had_lang ) {
+				$_POST['lang'] = $prev;
+			} else {
+				unset( $_POST['lang'] );
+			}
+		}
 
 		if ( is_wp_error( $data ) ) {
 			$data->add_data( array( 'status' => 400 ) );

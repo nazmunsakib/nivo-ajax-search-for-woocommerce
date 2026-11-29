@@ -60,7 +60,7 @@ The free version includes up to 10 custom typo correction rules and up to 10 cus
 * **Three result layouts:** List, compact list and product grid, including on the mobile search overlay.
 * **Cleaner result design:** Full product titles, muted SKU, sale price with the old price struck through, a "From" price for variable products, and a placeholder when a product has no image.
 * **Accessibility:** WAI-ARIA combobox pattern with arrow-key navigation, Enter and Escape handling, visible keyboard focus and screen-reader result announcements.
-* **REST API:** Public `nivo-search/v1/search`, `/presets` and `/presets/<id>` endpoints for headless and app integrations.
+* **REST API:** Public `nivo-search/v1/search` (accepts `q`, `preset_id` and `lang`) and `/presets/<id>` endpoints for headless and app integrations. The `/presets` listing is limited to users who can manage options.
 * **Easier preset editor:** Visual layout picker, live preview, input limits, a Duplicate preset action and an index status line.
 * **Protection and stability:** Per-visitor rate limiting, catalog visibility and password-protected product filtering, and a safe fallback to core search if the engine fails.
 
@@ -212,7 +212,7 @@ Yes. **NivoSearch > Ranking** adjusts how much title, SKU and content matches co
 
 = Does NivoSearch have a REST API or WP-CLI commands? =
 
-Yes. The REST API provides `nivo-search/v1/search` and `nivo-search/v1/presets` endpoints. WP-CLI provides `wp nivo-search index rebuild` and `wp nivo-search index status`.
+Yes. The REST API provides the public `nivo-search/v1/search` and `nivo-search/v1/presets/<id>` endpoints, plus a `nivo-search/v1/presets` listing for users who can manage options. WP-CLI provides `wp nivo-search index rebuild` and `wp nivo-search index status`.
 
 = Is NivoSearch accessible? =
 

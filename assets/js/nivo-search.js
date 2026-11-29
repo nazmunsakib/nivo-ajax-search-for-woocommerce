@@ -166,10 +166,8 @@
         const history = historyGet();
         if (history.length === 0) return;
 
-        const clearLabel = (window.nivo_search && window.nivo_search.strings && window.nivo_search.strings.clear_history)
-            || 'Clear history';
-        const recentLabel = (window.nivo_search && window.nivo_search.strings && window.nivo_search.strings.recent_searches)
-            || 'Recent searches';
+        const clearLabel = str('clear_history', 'Clear history');
+        const recentLabel = str('recent_searches', 'Recent searches');
 
         let html = '<div class="nivo-search-history">';
         html += '<div class="nivo-search-history__header">';
@@ -183,7 +181,7 @@
             html += '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
             html += escapeHtml(query);
             html += '</button>';
-            html += '<button type="button" class="nivo-search-history__remove" data-query="' + escapeHtml(query) + '" aria-label="Remove">';
+            html += '<button type="button" class="nivo-search-history__remove" data-query="' + escapeHtml(query) + '" aria-label="' + escapeHtml(str('remove', 'Remove')) + '">';
             html += '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
             html += '</button>';
             html += '</li>';
@@ -490,7 +488,7 @@
         // Add categories section first
         if (categories.length > 0) {
             html += '<div class="nivo-search-categories-section">';
-            html += '<h4 class="nivo-search-section-title">Categories</h4>';
+            html += '<h4 class="nivo-search-section-title">' + escapeHtml(str('categories', 'Categories')) + '</h4>';
             html += '<ul class="nivo-search-categories-list">';
             categories.forEach(function (category) {
                 html += renderCategoryItem(category, query, settings);
@@ -503,7 +501,7 @@
         const tags = data.tags || [];
         if (tags.length > 0) {
             html += '<div class="nivo-search-tags-section">';
-            html += '<h4 class="nivo-search-section-title">Tags</h4>';
+            html += '<h4 class="nivo-search-section-title">' + escapeHtml(str('tags', 'Tags')) + '</h4>';
             html += '<ul class="nivo-search-tags-list">';
             tags.forEach(function (tag) {
                 html += renderTagItem(tag, query, settings);
@@ -516,7 +514,7 @@
         if (products.length > 0) {
             if (categories.length > 0 || tags.length > 0) {
                 html += '<div class="nivo-search-products-section">';
-                html += '<h4 class="nivo-search-section-title">Products</h4>';
+                html += '<h4 class="nivo-search-section-title">' + escapeHtml(str('products', 'Products')) + '</h4>';
             } else {
                 html += '<div class="nivo-search-products-section">';
             }
@@ -605,6 +603,18 @@
         });
 
         triggerEvent('resultsDisplayed', { categories, products, results, container, query });
+    }
+
+    /**
+     * Look up a translatable front-end string (localized from PHP in Enqueue.php).
+     *
+     * @param {string} key      Key in window.nivo_search.strings.
+     * @param {string} fallback English fallback.
+     * @return {string}
+     */
+    function str(key, fallback) {
+        const strings = (window.nivo_search && window.nivo_search.strings) || {};
+        return strings[key] || fallback;
     }
 
     /**
@@ -739,9 +749,9 @@
         if (showAddToCart && product.is_purchasable && product.is_in_stock) {
             const qtyHtml = (showQty && product.product_type === 'simple')
                 ? `<span class="nivo-qty-wrapper">
-                    <button type="button" class="nivo-qty-btn nivo-qty-minus" aria-label="Decrease quantity">−</button>
-                    <input type="number" class="nivo-qty-input" value="1" min="1" max="99" aria-label="Quantity">
-                    <button type="button" class="nivo-qty-btn nivo-qty-plus" aria-label="Increase quantity">+</button>
+                    <button type="button" class="nivo-qty-btn nivo-qty-minus" aria-label="${escapeHtml(str('decrease_quantity', 'Decrease quantity'))}">−</button>
+                    <input type="number" class="nivo-qty-input" value="1" min="1" max="99" aria-label="${escapeHtml(str('quantity', 'Quantity'))}">
+                    <button type="button" class="nivo-qty-btn nivo-qty-plus" aria-label="${escapeHtml(str('increase_quantity', 'Increase quantity'))}">+</button>
                    </span>`
                 : '';
 
@@ -757,8 +767,8 @@
                 // Variables: chevron-right links to product page to select options.
                 addToCartHtml = `<span class="nivo-add-to-cart-wrapper"><a href="${escapeHtml(product.url)}"
                     class="nivo-add-to-cart-btn nivo-atc-icon nivo-atc-variable"
-                    title="Select options"
-                    aria-label="Select options for ${escapeHtml(product.title)}"
+                    title="${escapeHtml(str('select_options', 'Select options'))}"
+                    aria-label="${escapeHtml(str('select_options_for', 'Select options for %s').replace('%s', function () { return product.title; }))}"
                 >${arrowIcon}</a></span>`;
             } else {
                 addToCartHtml = `<span class="nivo-add-to-cart-wrapper">${qtyHtml}<button type="button"
@@ -769,8 +779,8 @@
                     data-nonce="${escapeHtml(product.add_to_cart_nonce)}"
                     data-cart-icon="${cartIcon.replace(/"/g, '&quot;')}"
                     data-check-icon="${checkIcon.replace(/"/g, '&quot;')}"
-                    title="Add to cart"
-                    aria-label="Add ${escapeHtml(product.title)} to cart"
+                    title="${escapeHtml(str('add_to_cart', 'Add to cart'))}"
+                    aria-label="${escapeHtml(str('add_to_cart_for', 'Add %s to cart').replace('%s', function () { return product.title; }))}"
                 >${cartIcon}</button></span>`;
             }
         } else if (showAddToCart && !product.is_in_stock) {
@@ -1094,7 +1104,7 @@
         const closeBtn = document.createElement('button');
         closeBtn.type = 'button';
         closeBtn.className = 'nivo-mobile-close-btn';
-        closeBtn.setAttribute('aria-label', (window.nivo_search && window.nivo_search.strings && window.nivo_search.strings.close) || 'Close');
+        closeBtn.setAttribute('aria-label', str('close', 'Close'));
         closeBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
         closeBtn.addEventListener('click', closeMobileOverlay);
 
@@ -1108,6 +1118,12 @@
         clonedInput.placeholder = mobileSourceInput ? mobileSourceInput.placeholder : '';
         clonedInput.autocomplete = 'off';
         clonedInput.setAttribute('aria-label', clonedInput.placeholder);
+        // Same combobox semantics as the inline search bar.
+        clonedInput.setAttribute('role', 'combobox');
+        clonedInput.setAttribute('aria-autocomplete', 'list');
+        clonedInput.setAttribute('aria-haspopup', 'listbox');
+        clonedInput.setAttribute('aria-expanded', 'false');
+        clonedInput.setAttribute('aria-controls', 'nivo-mobile-results');
 
         inputWrap.appendChild(clonedInput);
 
@@ -1117,6 +1133,9 @@
         // Results pane
         mobileResultsEl = document.createElement('div');
         mobileResultsEl.className = 'nivo-search-results nivo-mobile-results';
+        mobileResultsEl.id = 'nivo-mobile-results';
+        mobileResultsEl.setAttribute('role', 'listbox');
+        mobileResultsEl.setAttribute('aria-label', str('search_results', 'Search results'));
         // Use the same results layout (list / grid / compact) as the bar that opened the overlay.
         const layoutClass = (container.className.match(/nivo-results-layout-[a-z]+/) || [])[0];
         if (layoutClass) mobileResultsEl.classList.add(layoutClass);
@@ -1163,6 +1182,7 @@
             if (query.length === 0) {
                 mobileResultsEl.innerHTML = '';
                 mobileResultsEl.classList.remove(config.classes.hasResults, config.classes.noResults);
+                clonedInput.setAttribute('aria-expanded', 'false');
                 showHistory(mobileResultsEl, searchWrap);
                 return;
             }
@@ -1170,6 +1190,7 @@
             if (query.length < containerSettings.minLength) {
                 mobileResultsEl.innerHTML = '';
                 mobileResultsEl.classList.remove(config.classes.hasResults, config.classes.noResults);
+                clonedInput.setAttribute('aria-expanded', 'false');
                 return;
             }
 
@@ -1211,6 +1232,8 @@
             formData.append('action', 'nivo_search');
         }
 
+        triggerEvent('beforeSearch', { query, results: resultsEl, container });
+
         const xhr = new XMLHttpRequest();
         xhr.open('POST', ajaxUrl);
         xhr.onload = function() {
@@ -1221,14 +1244,26 @@
                     if (response.success) {
                         displayResults(response.data, resultsEl, container, query);
                     } else {
-                        displayNoResults(resultsEl, container);
+                        displayError(
+                            (response.data && response.data.message) || config.strings.error,
+                            resultsEl,
+                            container
+                        );
                     }
                 } catch(e) {
-                    displayNoResults(resultsEl, container);
+                    displayError(config.strings.error, resultsEl, container);
                 }
+            } else {
+                displayError(config.strings.error, resultsEl, container);
+            }
+            if (inputEl) {
+                inputEl.setAttribute('aria-expanded', resultsEl.innerHTML.trim() ? 'true' : 'false');
             }
         };
-        xhr.onerror = function() { removeClass(resultsEl, config.classes.loading); };
+        xhr.onerror = function() {
+            removeClass(resultsEl, config.classes.loading);
+            displayError(config.strings.error, resultsEl, container);
+        };
         xhr.send(formData);
     }
 

@@ -232,6 +232,22 @@ class Enqueue {
 					/* translators: %s is the suggested corrected search query */
 					'did_you_mean'  => esc_html__( 'Did you mean: %s?', 'nivo-ajax-search-for-woocommerce' ),
 					'price_from'    => esc_html__( 'From', 'nivo-ajax-search-for-woocommerce' ),
+					'categories' => __( 'Categories', 'nivo-ajax-search-for-woocommerce' ),
+					'tags' => __( 'Tags', 'nivo-ajax-search-for-woocommerce' ),
+					'products' => __( 'Products', 'nivo-ajax-search-for-woocommerce' ),
+					'recent_searches' => __( 'Recent searches', 'nivo-ajax-search-for-woocommerce' ),
+					'clear_history' => __( 'Clear history', 'nivo-ajax-search-for-woocommerce' ),
+					'remove' => __( 'Remove', 'nivo-ajax-search-for-woocommerce' ),
+					'select_options' => __( 'Select options', 'nivo-ajax-search-for-woocommerce' ),
+					'close' => __( 'Close', 'nivo-ajax-search-for-woocommerce' ),
+					'search_results' => __( 'Search results', 'nivo-ajax-search-for-woocommerce' ),
+					'quantity' => __( 'Quantity', 'nivo-ajax-search-for-woocommerce' ),
+					'decrease_quantity' => __( 'Decrease quantity', 'nivo-ajax-search-for-woocommerce' ),
+					'increase_quantity' => __( 'Increase quantity', 'nivo-ajax-search-for-woocommerce' ),
+					/* translators: %s is the product name */
+					'select_options_for' => __( 'Select options for %s', 'nivo-ajax-search-for-woocommerce' ),
+					/* translators: %s is the product name */
+					'add_to_cart_for' => __( 'Add %s to cart', 'nivo-ajax-search-for-woocommerce' ),
 				),
 				'settings'    => array( // Default settings
 					'min_chars' => 2,

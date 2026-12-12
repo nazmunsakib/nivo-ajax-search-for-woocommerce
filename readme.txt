@@ -6,7 +6,7 @@ Tags: ajax search, woocommerce search plugin, product search, live search, insta
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,7 +60,7 @@ The free version includes up to 10 custom typo correction rules and up to 10 cus
 * **Three result layouts:** List, compact list and product grid, including on the mobile search overlay.
 * **Cleaner result design:** Full product titles, muted SKU, sale price with the old price struck through, a "From" price for variable products, and a placeholder when a product has no image.
 * **Accessibility:** WAI-ARIA combobox pattern with arrow-key navigation, Enter and Escape handling, visible keyboard focus and screen-reader result announcements.
-* **REST API:** Public `nivo-search/v1/search`, `/presets` and `/presets/<id>` endpoints for headless and app integrations.
+* **REST API:** Public `nivo-search/v1/search` (accepts `q`, `preset_id` and `lang`) and `/presets/<id>` endpoints for headless and app integrations. The `/presets` listing is limited to users who can manage options.
 * **Easier preset editor:** Visual layout picker, live preview, input limits, a Duplicate preset action and an index status line.
 * **Protection and stability:** Per-visitor rate limiting, catalog visibility and password-protected product filtering, and a safe fallback to core search if the engine fails.
 
@@ -69,10 +69,10 @@ The free version includes up to 10 custom typo correction rules and up to 10 cus
 * **Live WooCommerce Ajax Search:** Display matching products as customers type, without a full page reload. Results are ordered by relevance, with product title and SKU matches contributing to ranking.
 * **Configurable product search:** Choose whether to search product titles, full and short descriptions, and SKUs. Category and tag matches can appear in separate result sections when enabled.
 * **SKU and variation SKU search:** Help shoppers find products using product codes. A variation SKU match returns the parent product in the search results.
-* **Typo correction and fuzzy search:** Use a built-in dictionary containing more than 300 common corrections. When a search returns no products, the indexed fuzzy search fallback can suggest close matches, restricted to the fields the preset searches. An optional clickable "Did you mean?" suggestion is also available.
+* **Typo correction and fuzzy search:** Use a built-in dictionary containing hundreds of common corrections. When a search returns no products, the indexed fuzzy search fallback can suggest close matches, restricted to the fields the preset searches. An optional clickable "Did you mean?" suggestion is also available.
 * **Custom typo correction rules:** Add up to 10 custom correction rules in the free version to address store-specific product names and common spelling mistakes.
 * **Customizable product details:** Choose whether search results display product images, prices, SKUs, short descriptions, stock status, category labels, and highlighted search terms.
-* **Product availability filters:** Exclude out-of-stock products or selected product IDs from search results.
+* **Product availability filters:** Exclude out-of-stock products per preset. Specific product IDs can be excluded by developers with the `nivo_search_excluded_products` option or the `nivo_search_args` filter; there is no admin field for this yet.
 * **Add to cart from search results:** Optionally display an add-to-cart control and quantity selector for eligible products. Variable products link to their product pages so shoppers can choose the required options.
 * **Unlimited search presets:** Create separate search configurations with different search scopes, display settings, colors, dimensions, result counts, and search delays.
 * **Shortcode and block support:** Add a search bar using the `[nivo_search id="123"]` shortcode or the NivoSearch block in the WordPress block editor.
@@ -212,7 +212,7 @@ Yes. **NivoSearch > Ranking** adjusts how much title, SKU and content matches co
 
 = Does NivoSearch have a REST API or WP-CLI commands? =
 
-Yes. The REST API provides `nivo-search/v1/search` and `nivo-search/v1/presets` endpoints. WP-CLI provides `wp nivo-search index rebuild` and `wp nivo-search index status`.
+Yes. The REST API provides the public `nivo-search/v1/search` and `nivo-search/v1/presets/<id>` endpoints, plus a `nivo-search/v1/presets` listing for users who can manage options. WP-CLI provides `wp nivo-search index rebuild` and `wp nivo-search index status`.
 
 = Is NivoSearch accessible? =
 
@@ -307,6 +307,23 @@ The readme metadata requires WordPress 5.0 or later, lists testing through WordP
 
 == Changelog ==
 
+= 2.1.1 =
+* FIX: "Did you mean" no longer suggests the word the shopper typed (for example `headphones`), and no-op corrections are no longer written to the correction log.
+* FIX: "Delete all data on uninstall" now also removes the ranking, synonym, merchandising and index-state options.
+* FIX: Saving Settings no longer resets the hidden typo-distance option.
+* FIX: The AJAX search response no longer includes internal correction bookkeeping keys.
+* FIX: The REST search endpoint accepts a `lang` parameter so WPML and Polylang stores can scope results by language, and 429 responses include a `Retry-After` header.
+* FIX: The Live Preview grid and compact buttons in the preset editor now work.
+* FIX: Preset width fields accept 150-1400 px, matching the value the plugin actually saves.
+* FIX: Front-end labels (section titles, recent searches, quantity and add-to-cart labels) are now translatable.
+* FIX: The NivoSearch block input has an accessible name, and the mobile search overlay uses combobox attributes and fires the `beforeSearch` and `error` events.
+* IMPROVED: Google Analytics tracking sends GA4 (`gtag`) and Google Tag Manager events only; the legacy Universal Analytics call was removed.
+* IMPROVED: Corrected admin Help text, the index notice and readme details (REST permissions, typo rule export format, dictionary size, synonym examples).
+* NEW: Correction Log tab lists auto-corrected searches, with an "Add Rule" shortcut to Typo Rules.
+* IMPROVED: Custom typo rule limit messages describe the free version limit instead of promoting an upgrade.
+* IMPROVED: Readme no longer implies an admin field for excluding specific product IDs.
+* DEV: Tested up to WooCommerce 11.3.
+
 = 2.1.0 =
 * NEW: Index-first search engine over titles, SKUs, content, attributes, categories and tags, with automatic fallback to standard WordPress queries.
 * NEW: Background, resumable index rebuild (Action Scheduler or WP-Cron) with progress notice, and WP-CLI commands `wp nivo-search index rebuild` and `status`.
@@ -362,7 +379,7 @@ The readme metadata requires WordPress 5.0 or later, lists testing through WordP
 * NEW: Search index built and maintained automatically, with one-click rebuild in Settings.
 * NEW: "Did you mean?" suggestion with a clickable link to rerun the corrected search.
 * NEW: Variation SKU search returns the correct parent product when searching a variation product code.
-* NEW: Typo Rules admin page with up to 10 custom correction rules and CSV import and export.
+* NEW: Typo Rules admin page with up to 10 custom correction rules and text-file import and export.
 * NEW: Typo correction engine with more than 300 built-in e-commerce misspelling corrections.
 * NEW: Accented character support allows "cafe" to find "Café" and vice versa.
 * NEW: WPML and Polylang multilingual support, with language scoping on every search.

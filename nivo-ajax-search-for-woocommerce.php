@@ -3,7 +3,7 @@
  * Plugin Name: NivoSearch – Ajax Search for WooCommerce
  * Plugin URI: https://nivosearch.com
  * Description: WooCommerce Ajax Search and WooCommerce Search plugin: instant results, typo tolerance, SKU, GTIN and attribute search, synonyms and ranking.
- * Version: 2.1.0
+ * Version: 2.1.1
  * Author: Nazmun Sakib
  * Author URI: https://nazmunsakib.com
  * License: GPL v2 or later
@@ -14,7 +14,7 @@
  * Tested up to: 7.1
  * Requires PHP: 7.4
  * WC requires at least: 5.0
- * WC tested up to: 8.5
+ * WC tested up to: 11.3
  *
  * @package NivoSearch
  * @author Nazmun Sakib
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'NIVO_SEARCH_VERSION', '2.1.0' );
+define( 'NIVO_SEARCH_VERSION', '2.1.1' );
 define( 'NIVO_SEARCH_PLUGIN_FILE', __FILE__ );
 define( 'NIVO_SEARCH_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NIVO_SEARCH_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

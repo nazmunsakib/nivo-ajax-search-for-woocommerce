@@ -418,3 +418,61 @@ msgstr ""
 #: assets/js/admin-react.js:366
 msgid "Expand with related terms"
 msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Categories"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Tags"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Products"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Recent searches"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Clear history"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Remove"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Select options"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Close"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Quantity"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Decrease quantity"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Increase quantity"
+msgstr ""
+
+#. translators: %s is the product name
+#: includes/classes/Enqueue.php
+msgid "Select options for %s"
+msgstr ""
+
+#. translators: %s is the product name
+#: includes/classes/Enqueue.php
+msgid "Add %s to cart"
+msgstr ""
+
+#: includes/classes/Enqueue.php
+msgid "Search results"
+msgstr ""

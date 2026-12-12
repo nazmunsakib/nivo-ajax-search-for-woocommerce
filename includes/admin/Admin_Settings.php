@@ -148,8 +148,9 @@ class Admin_Settings {
             $enable_typo = isset( $_POST['nivo_search_enable_typo_tolerance'] ) ? 1 : 0;
             update_option( 'nivo_search_enable_typo_tolerance', $enable_typo );
 
-            // Always use distance 2 — hardcoded, no longer user-configurable.
-            update_option( 'nivo_search_max_typo_distance', 2 );
+            // The correction distance is fixed at 2 (default of 'nivo_search_max_typo_distance').
+            // It is not reset here so a value set in code is not silently overwritten
+            // (and the search cache key, which includes it, stays consistent).
 
             $show_dym = isset( $_POST['nivo_search_show_did_you_mean'] ) ? 1 : 0;
             update_option( 'nivo_search_show_did_you_mean', $show_dym );
@@ -234,7 +235,7 @@ class Admin_Settings {
     public function settings_page() {
         $default_preset = get_option( 'nivo_search_default_preset_created' ) ?: '123';
 
-        $allowed_tabs = array( 'settings', 'ranking', 'merchandising', 'synonyms', 'typo-rules', 'help' );
+        $allowed_tabs = array( 'settings', 'ranking', 'merchandising', 'synonyms', 'typo-rules', 'corrections', 'help' );
         $active_tab   = isset( $_GET['tab'] ) && in_array( $_GET['tab'], $allowed_tabs, true ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             ? sanitize_key( $_GET['tab'] ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             : 'settings';
@@ -273,6 +274,10 @@ class Admin_Settings {
                     class="nav-tab<?php echo 'typo-rules' === $active_tab ? ' nav-tab-active' : ''; ?>">
                     <?php esc_html_e( 'Typo Rules', 'nivo-ajax-search-for-woocommerce' ); ?>
                 </a>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=nivo-search&tab=corrections' ) ); ?>"
+                    class="nav-tab<?php echo 'corrections' === $active_tab ? ' nav-tab-active' : ''; ?>">
+                    <?php esc_html_e( 'Correction Log', 'nivo-ajax-search-for-woocommerce' ); ?>
+                </a>
 
                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=nivo-search&tab=help' ) ); ?>"
                     class="nav-tab<?php echo 'help' === $active_tab ? ' nav-tab-active' : ''; ?>">
@@ -288,6 +293,8 @@ class Admin_Settings {
                 <?php do_action( 'nivo_render_synonyms_tab' ); ?>
             <?php elseif ( 'typo-rules' === $active_tab ) : ?>
                 <?php do_action( 'nivo_render_optimization_tab' ); ?>
+            <?php elseif ( 'corrections' === $active_tab ) : ?>
+                <?php do_action( 'nivo_render_analytics_tab' ); ?>
             <?php elseif ( 'help' === $active_tab ) : ?>
                 <?php $this->render_help_tab( $default_preset ); ?>
             <?php else : ?>
@@ -539,7 +546,7 @@ class Admin_Settings {
                                 <?php if ( $is_stale ) : ?>
                                 <p class="nivo-integration-card__desc" id="nivo-index-stale" style="color:#b45309; margin-top:2px;">
                                     <?php echo $last_rebuilt === 0
-                                        ? esc_html__( 'Index not built yet. Click Rebuild to enable fuzzy search and typo correction.', 'nivo-ajax-search-for-woocommerce' )
+                                        ? esc_html__( 'Index not built yet. Click Rebuild to enable fuzzy search and synonyms.', 'nivo-ajax-search-for-woocommerce' )
                                         : esc_html__( 'Index is over 24 h old — rebuild to include new products.', 'nivo-ajax-search-for-woocommerce' ); ?>
                                 </p>
                                 <?php endif; ?>
@@ -742,7 +749,7 @@ class Admin_Settings {
                                 <span class="nivo-gs-toggle__slider"></span>
                             </label>
                         </div>
-                        <p class="nivo-integration-card__desc"><?php esc_html_e( 'Send a search event to GA4, Universal Analytics, or GTM after each search. See what customers look for in your Analytics dashboard.', 'nivo-ajax-search-for-woocommerce' ); ?></p>
+                        <p class="nivo-integration-card__desc"><?php esc_html_e( 'Send a search event to GA4 or Google Tag Manager after each search. See what customers look for in your Analytics dashboard.', 'nivo-ajax-search-for-woocommerce' ); ?></p>
                     </div>
 
                 </div><!-- .nivo-integration-cards -->
@@ -865,7 +872,7 @@ class Admin_Settings {
                     <span class="nivo-gs-step__num">3</span>
                     <div class="nivo-gs-step__body">
                         <strong><?php esc_html_e( 'Place It Anywhere', 'nivo-ajax-search-for-woocommerce' ); ?></strong>
-                        <p><?php esc_html_e( 'Paste the shortcode into any page, post, or widget. Or use the NivoSearch block in the Gutenberg editor. To replace your theme\'s search form automatically, go to Settings → Integrations and enable "Auto-replace theme search form".', 'nivo-ajax-search-for-woocommerce' ); ?></p>
+                        <p><?php esc_html_e( 'Paste the shortcode into any page, post, or widget. Or use the NivoSearch block in the Gutenberg editor. To replace your theme\'s search form automatically, go to Settings → Search Integration and enable "Replace theme search form".', 'nivo-ajax-search-for-woocommerce' ); ?></p>
                     </div>
                 </div>
             </div>
@@ -886,7 +893,7 @@ class Admin_Settings {
                     <svg class="nivo-help-resource__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </a>
 
-                <a href="https://nivosearch.com/docs/getting-started/" target="_blank" rel="noopener noreferrer" class="nivo-help-resource">
+                <a href="https://nivosearch.com/documentation/getting-started/" target="_blank" rel="noopener noreferrer" class="nivo-help-resource">
                     <span class="nivo-help-resource__icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     </span>
@@ -1042,15 +1049,15 @@ class Admin_Settings {
             <div class="nivo-docs-qa">
                 <div class="nivo-docs-qa__item">
                     <h4><?php esc_html_e( 'How does it work?', 'nivo-ajax-search-for-woocommerce' ); ?></h4>
-                    <p><?php esc_html_e( 'The plugin ships with over 300 built-in corrections for common e-commerce misspellings. If a customer types a word that matches a correction, the corrected word is used for the search. A "Did you mean: [word]?" link appears so the customer knows what happened.', 'nivo-ajax-search-for-woocommerce' ); ?></p>
+                    <p><?php esc_html_e( 'The plugin ships with hundreds of built-in corrections for common e-commerce misspellings. If a customer types a word that matches a correction, the corrected word is used for the search. A "Did you mean: [word]?" link appears so the customer knows what happened.', 'nivo-ajax-search-for-woocommerce' ); ?></p>
                 </div>
                 <div class="nivo-docs-qa__item">
                     <h4><?php esc_html_e( 'How do I add my own corrections?', 'nivo-ajax-search-for-woocommerce' ); ?></h4>
                     <p>
                         <?php echo wp_kses(
                             sprintf(
-                                /* translators: %s is a link to the Search Optimization tab */
-                                __( 'Go to the <a href="%s">Search Optimization tab</a> and use "Add Custom Rule" to map any misspelling to the correct word. For example, map "beutiful" → "beautiful".', 'nivo-ajax-search-for-woocommerce' ),
+                                /* translators: %s is a link to the Typo Rules tab */
+                                __( 'Go to the <a href="%s">Typo Rules tab</a> and use "Add Custom Rule" to map any misspelling to the correct word. For example, map "beutiful" → "beautiful".', 'nivo-ajax-search-for-woocommerce' ),
                                 esc_url( $opt_url )
                             ),
                             array( 'a' => array( 'href' => array() ) )
@@ -1059,7 +1066,7 @@ class Admin_Settings {
                 </div>
                 <div class="nivo-docs-qa__item">
                     <h4><?php esc_html_e( 'What is "fuzzy search"?', 'nivo-ajax-search-for-woocommerce' ); ?></h4>
-                    <p><?php esc_html_e( 'Fuzzy search catches typos that aren\'t in the dictionary. If a customer types something close to a product name  -  like "samsang"  -  the search finds "Samsung" anyway by checking how similar the words look. You can adjust the sensitivity in the Search Optimization settings.', 'nivo-ajax-search-for-woocommerce' ); ?></p>
+                    <p><?php esc_html_e( 'Fuzzy search catches typos that aren\'t in the dictionary. If a customer types something close to a product name  -  like "samsang"  -  the search finds "Samsung" anyway by checking how similar the words look.', 'nivo-ajax-search-for-woocommerce' ); ?></p>
                 </div>
             </div>
         </div>
@@ -1135,10 +1142,6 @@ class Admin_Settings {
                 <details class="nivo-docs-faq__item">
                     <summary><?php esc_html_e( 'Will NivoSearch work with my page builder (Elementor, Divi, etc.)?', 'nivo-ajax-search-for-woocommerce' ); ?></summary>
                     <p><?php esc_html_e( 'Yes. Use a Shortcode element in any page builder and paste the [nivo_search] shortcode. Most builders also let you use the Gutenberg block in hybrid layouts.', 'nivo-ajax-search-for-woocommerce' ); ?></p>
-                </details>
-                <details class="nivo-docs-faq__item">
-                    <summary><?php esc_html_e( 'Does it slow down my site?', 'nivo-ajax-search-for-woocommerce' ); ?></summary>
-                    <p><?php esc_html_e( 'No. The plugin loads a small JavaScript file only on pages where you\'ve placed the search bar. Searches are cached for 5 minutes and reset automatically when products change, so repeat queries are near-instant.', 'nivo-ajax-search-for-woocommerce' ); ?></p>
                 </details>
                 <details class="nivo-docs-faq__item">
                     <summary><?php esc_html_e( 'How do I update the styling to match my theme?', 'nivo-ajax-search-for-woocommerce' ); ?></summary>

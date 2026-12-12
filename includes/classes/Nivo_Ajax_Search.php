@@ -326,6 +326,7 @@ final class Nivo_Ajax_Search {
 			$this->admin_settings       = new Admin_Settings();
 			$this->search_optimization  = new Search_Optimization();
 			new Ranking_Admin();
+			new Search_Analytics_Page();
 		}
 
 		// Search results page + seamless theme integration (front-end only).
@@ -392,7 +393,22 @@ final class Nivo_Ajax_Search {
 			wp_send_json_error( array( 'message' => $response->get_error_message() ) );
 		}
 
-		wp_send_json_success( $response );
+		wp_send_json_success( self::strip_internal_keys( $response ) );
+	}
+
+	/**
+	 * Remove internal bookkeeping keys (cache/analytics) from a public payload.
+	 *
+	 * @since 2.1.1
+	 *
+	 * @param array $response Response payload from build_search_response().
+	 * @return array Payload without `_corrected_from` / `_corrected_to`.
+	 */
+	public static function strip_internal_keys( $response ) {
+		if ( is_array( $response ) ) {
+			unset( $response['_corrected_from'], $response['_corrected_to'] );
+		}
+		return $response;
 	}
 
 	/**
@@ -562,14 +578,17 @@ final class Nivo_Ajax_Search {
 
 		// Priority 2: dictionary correction — show even when results were found,
 		// so users learn the corrected spelling (e.g. "tshirt" → "t-shirt").
+		$has_correction = ! empty( $search_results['corrected_to'] )
+			&& strtolower( trim( $search_results['corrected_to'] ) ) !== strtolower( trim( $query ) );
+
 		if ( empty( $response_data['did_you_mean'] )
-			&& ! empty( $search_results['corrected_to'] )
+			&& $has_correction
 			&& get_option( 'nivo_search_show_did_you_mean', 1 ) ) {
 			$response_data['did_you_mean'] = sanitize_text_field( $search_results['corrected_to'] );
 		}
 
 		// Log analytics whenever the dictionary corrected the query.
-		if ( ! empty( $search_results['corrected_from'] ) && ! empty( $search_results['corrected_to'] ) ) {
+		if ( $has_correction && ! empty( $search_results['corrected_from'] ) ) {
 			Search_Analytics::log_correction(
 				$search_results['corrected_from'],
 				$search_results['corrected_to']

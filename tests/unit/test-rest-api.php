@@ -71,6 +71,54 @@ class Test_REST_API extends WP_UnitTestCase {
 		$this->assertSame( 429, rest_do_request( $request )->get_status() );
 	}
 
+	public function test_rate_limited_response_has_retry_after_header() {
+		add_filter(
+			'nivo_search_rate_limit',
+			static function () {
+				return array( 1, 60 );
+			}
+		);
+		$client = 'rest-test-' . wp_generate_uuid4();
+		add_filter(
+			'nivo_search_rate_limit_ip',
+			static function () use ( $client ) {
+				return $client;
+			}
+		);
+
+		$request = new WP_REST_Request( 'GET', '/nivo-search/v1/search' );
+		$request->set_param( 'q', 'anything' );
+		rest_do_request( $request );
+		$response = rest_do_request( $request );
+
+		$this->assertSame( 429, $response->get_status() );
+		$headers = $response->get_headers();
+		$this->assertArrayHasKey( 'Retry-After', $headers );
+		$this->assertGreaterThanOrEqual( 1, (int) $headers['Retry-After'] );
+		$this->assertLessThanOrEqual( 60, (int) $headers['Retry-After'] );
+	}
+
+	public function test_lang_param_scopes_the_search_and_restores_post() {
+		$seen = array();
+		add_filter(
+			'nivo_search_language_query_args',
+			static function ( $args ) use ( &$seen ) {
+				$seen[] = isset( $args['lang'] ) ? $args['lang'] : '';
+				return $args;
+			}
+		);
+		unset( $_POST['lang'] );
+
+		$request = new WP_REST_Request( 'GET', '/nivo-search/v1/search' );
+		$request->set_param( 'q', 'langscopedquery' . wp_generate_uuid4() );
+		$request->set_param( 'lang', 'fr' );
+		rest_do_request( $request );
+
+		$this->assertContains( 'fr', $seen );
+		$this->assertArrayNotHasKey( 'lang', $_POST );
+		remove_all_filters( 'nivo_search_language_query_args' );
+	}
+
 	public function test_preset_list_requires_admin() {
 		wp_set_current_user( 0 );
 		$this->assertSame( 401, rest_do_request( new WP_REST_Request( 'GET', '/nivo-search/v1/presets' ) )->get_status() );

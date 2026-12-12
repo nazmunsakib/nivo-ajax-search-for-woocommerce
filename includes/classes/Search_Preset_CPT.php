@@ -392,7 +392,7 @@ class Search_Preset_CPT {
                         <strong class="nivo-setting-row__title"><?php esc_html_e( 'Width (px)', 'nivo-ajax-search-for-woocommerce' ); ?></strong>
                     </div>
                     <div class="nivo-setting-row__control">
-                        <input type="number" name="nivo_settings[bar_width]" value="<?php echo esc_attr( $settings['bar_width'] ); ?>" min="200" max="1200" class="nivo-preset-num">
+                        <input type="number" name="nivo_settings[bar_width]" value="<?php echo esc_attr( $settings['bar_width'] ); ?>" min="150" max="1400" class="nivo-preset-num">
                     </div>
                 </div>
 
@@ -441,7 +441,7 @@ class Search_Preset_CPT {
                         <strong class="nivo-setting-row__title"><?php esc_html_e( 'Width (px)', 'nivo-ajax-search-for-woocommerce' ); ?></strong>
                     </div>
                     <div class="nivo-setting-row__control">
-                        <input type="number" name="nivo_settings[results_width]" value="<?php echo esc_attr( $settings['results_width'] ); ?>" min="200" max="1200" class="nivo-preset-num">
+                        <input type="number" name="nivo_settings[results_width]" value="<?php echo esc_attr( $settings['results_width'] ); ?>" min="150" max="1400" class="nivo-preset-num">
                     </div>
                 </div>
 
@@ -489,10 +489,10 @@ class Search_Preset_CPT {
                         <button type="button" class="nivo-pv-layout-btn<?php echo 'list' === Helper::sanitize_results_layout( $settings['results_layout'] ) ? ' nivo-pv-layout-btn--active' : ''; ?>" data-layout="list" title="<?php esc_attr_e( 'List layout', 'nivo-ajax-search-for-woocommerce' ); ?>">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                         </button>
-                        <button type="button" class="nivo-pv-layout-btn<?php echo 'grid' === Helper::sanitize_results_layout( $settings['results_layout'] ) ? ' nivo-pv-layout-btn--active' : ''; ?>" data-layout="grid" title="<?php esc_attr_e( 'Grid layout', 'nivo-ajax-search-for-woocommerce' ); ?>" disabled>
+                        <button type="button" class="nivo-pv-layout-btn<?php echo 'grid' === Helper::sanitize_results_layout( $settings['results_layout'] ) ? ' nivo-pv-layout-btn--active' : ''; ?>" data-layout="grid" title="<?php esc_attr_e( 'Grid layout', 'nivo-ajax-search-for-woocommerce' ); ?>">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                         </button>
-                        <button type="button" class="nivo-pv-layout-btn<?php echo 'compact' === Helper::sanitize_results_layout( $settings['results_layout'] ) ? ' nivo-pv-layout-btn--active' : ''; ?>" data-layout="compact" title="<?php esc_attr_e( 'Compact layout', 'nivo-ajax-search-for-woocommerce' ); ?>" disabled>
+                        <button type="button" class="nivo-pv-layout-btn<?php echo 'compact' === Helper::sanitize_results_layout( $settings['results_layout'] ) ? ' nivo-pv-layout-btn--active' : ''; ?>" data-layout="compact" title="<?php esc_attr_e( 'Compact layout', 'nivo-ajax-search-for-woocommerce' ); ?>">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                         </button>
                     </div>

@@ -293,7 +293,7 @@ class Search_Optimization {
 							<?php
 							printf(
 								/* translators: %d: rule limit */
-								esc_html__( 'You have reached the %d-rule free-plan limit. Upgrade to Pro to add more rules.', 'nivo-ajax-search-for-woocommerce' ),
+								esc_html__( 'You have reached the free version limit of %d custom rules. Delete a rule to add a new one.', 'nivo-ajax-search-for-woocommerce' ),
 								esc_html( $rules_limit )
 							);
 							?>
@@ -599,7 +599,7 @@ class Search_Optimization {
 				'type' => 'warning',
 				/* translators: %d: maximum rules allowed in free tier */
 				'text' => sprintf(
-					__( 'You have reached the %d custom rule limit on the free plan. Upgrade to NivoSearch Pro for unlimited rules.', 'nivo-ajax-search-for-woocommerce' ),
+					__( 'You have reached the free version limit of %d custom rules. Delete a rule to add a new one.', 'nivo-ajax-search-for-woocommerce' ),
 					$limit
 				),
 			),
@@ -614,7 +614,7 @@ class Search_Optimization {
 			if ( $limit_reached > 0 ) {
 				$text = sprintf(
 					/* translators: 1: rules imported, 2: rules skipped due to limit, 3: max rules */
-					__( 'Import stopped: %1$d rules imported. %2$d rules were not imported because you reached the %3$d-rule free-plan limit. Upgrade to Pro for unlimited rules.', 'nivo-ajax-search-for-woocommerce' ),
+					__( 'Import stopped: %1$d rules imported. %2$d rules were not imported because you reached the free version limit of %3$d custom rules.', 'nivo-ajax-search-for-woocommerce' ),
 					$imported,
 					$limit_reached,
 					$limit
